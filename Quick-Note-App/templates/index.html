@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Note - Personal Workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">✎</div>
+        <div>
+            <h1>Quick Note</h1>
+            <p>Your thoughts, safely saved.</p>
+        </div>
+    </div>
+    <span class="status">● Personal Workspace</span>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <p class="eyebrow">YOUR DIGITAL NOTEBOOK</p>
+        <h2>Capture your thoughts.</h2>
+        <p>Create, organize and manage your notes in one simple place.</p>
+    </section>
+
+    <section class="workspace">
+
+        <div class="card editor">
+            <div class="section-heading">
+                <div>
+                    <h3 id="editorHeading">Create a Note</h3>
+                    <p>Write down what's on your mind.</p>
+                </div>
+                <span class="edit-icon">✎</span>
+            </div>
+
+            <form id="noteForm">
+                <label for="title">NOTE TITLE</label>
+                <input id="title" type="text"
+                    placeholder="Give your note a title..."
+                    maxlength="100" required>
+
+                <label for="content">YOUR NOTE</label>
+                <textarea id="content"
+                    placeholder="Start writing your note here..."
+                    required></textarea>
+
+                <div class="editor-footer">
+                    <span id="charCount">0 characters</span>
+                    <div class="actions">
+                        <button type="button" id="cancelBtn" class="cancel-btn hidden">Cancel</button>
+                        <button type="submit" id="saveBtn" class="save-btn">＋ Save Note</button>
+                    </div>
+                </div>
+            </form>
+
+            <p id="message" class="message"></p>
+        </div>
+
+        <div class="notes-section">
+            <div class="notes-heading">
+                <div>
+                    <h3>Your Saved Notes</h3>
+                    <p>All your notes in one place.</p>
+                </div>
+                <span id="noteCount" class="count">0 NOTES</span>
+            </div>
+
+            <input id="searchInput" class="search"
+                type="search" placeholder="⌕ Search your notes...">
+
+            <div id="notesList" class="notes-list"></div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">✎</div>
+                <h3>No notes yet</h3>
+                <p>Your saved notes will appear here. Create your first note!</p>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<footer>Made with care · Quick Note Application</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
